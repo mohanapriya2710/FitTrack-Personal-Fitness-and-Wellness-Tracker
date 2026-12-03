@@ -1,0 +1,158 @@
+1.First, test the API Gateway health endpoint:
+Method: GET
+
+URL:
+http://localhost:8080/actuator/health
+
+2.Register
+POST http://localhost:8080/api/auth/register
+
+{
+  "name": "Mohanapriya",
+  "email": "mohanapriya@example.com",
+  "password": "Mohana@123"
+}
+
+3.Login
+POST http://localhost:8080/api/auth/login
+
+{
+  "email": "mohanapriya@example.com",
+  "password": "Mohana@123"
+}
+
+4.Add a workout
+POST http://localhost:8080/api/activities/workouts
+
+{
+  "category": "Strength",
+  "workoutName": "Weight Training",
+  "durationMinutes": 50,
+  "caloriesBurned": 320,
+  "date": "2026-11-18"
+}
+
+Add Another Workout
+POST
+ http://localhost:8080/api/activities/workouts
+{
+  "category": "Yoga",
+  "workoutName": "Morning Yoga",
+  "durationMinutes": 40,
+  "caloriesBurned": 160,
+  "date": "2026-11-17"
+}
+
+header
+Authorization: Bearer YOUR_TOKEN
+Content-Type:application/json
+X-User-Id: 1
+authorization:
+Beare token
+
+5.List workouts (pagination, filtering and sorting)
+GET http://localhost:8080/api/activities/workouts?page=0&size=5&category=Cardio&sortBy=date&direction=DESC
+
+http://localhost:8080/api/activities/workouts?page=0&size=5&category=Strength&sortBy=date&direction=DESC
+
+6.Add a wellness metric
+POST http://localhost:8080/api/activities/metrics
+
+{
+  "metricType": "WATER",
+  "value": 2.5,
+  "unit": "litres",
+  "date": "2026-11-17"
+}
+
+{
+  "metricType": "STEPS",
+  "value": 8500,
+  "unit": "steps",
+  "date": "2026-11-18"
+}
+
+{
+  "metricType": "SLEEP",
+  "value": 7.5,
+  "unit": "hours",
+  "date": "2026-11-18"
+}
+
+Supported metric types in this starter: STEPS, SLEEP, WATER
+
+7.Add a nutrition journal entry (MongoDB)
+POST http://localhost:8080/api/nutrition
+
+{
+  "mealType": "Lunch",
+  "foodItems": [
+    { "name": "Grilled Chicken", "calories": 350 },
+    { "name": "Salad", "calories": 150 }
+  ],
+  "notes": "Healthy and light meal.",
+  "date": "2026-11-17"
+}
+
+{
+  "mealType": "Breakfast",
+  "foodItems": [
+    {
+      "name": "Oatmeal",
+      "calories": 180
+    },
+    {
+      "name": "Banana",
+      "calories": 100
+    },
+    {
+      "name": "Boiled Eggs",
+      "calories": 140
+    }
+  ],
+  "notes": "Healthy and protein-rich breakfast.",
+  "date": "2026-11-18"
+}
+
+{
+  "mealType": "Dinner",
+  "foodItems": [
+    {
+      "name": "Chapati",
+      "calories": 200
+    },
+    {
+      "name": "Vegetable Curry",
+      "calories": 180
+    },
+    {
+      "name": "Curd",
+      "calories": 80
+    }
+  ],
+  "notes": "Homemade balanced dinner.",
+  "date": "2026-11-18"
+}
+
+8.List nutrition entries
+GET http://localhost:8080/api/nutrition?page=0&size=10&mealType=Lunch
+
+http://localhost:8080/api/nutrition?page=0&size=10&mealType=Breakfast
+
+9.Bookmark a workout
+PATCH http://localhost:8080/api/activities/workouts/1/bookmark
+
+http://localhost:8080/api/activities/workouts/2/bookmark
+
+
+
+10.Dashboard
+GET http://localhost:8080/api/activities/dashboard
+
+11. get -Current user's profile
+/api/users/me
+
+12.get - Get one workout http://localhost:8082/api/activities/workouts/1
+
+13.List wellness metrics get
+/api/activities/metrics
